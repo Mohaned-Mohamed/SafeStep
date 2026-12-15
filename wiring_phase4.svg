@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="850" viewBox="0 0 1320 850">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5f8fc"/><stop offset="1" stop-color="#e8eef6"/></linearGradient>
+    <linearGradient id="board" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#177b69"/><stop offset="1" stop-color="#075647"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#203247" flood-opacity=".15"/></filter>
+    <style>
+      .title{font:700 34px Arial,sans-serif;fill:#10243a}.sub{font:17px Arial,sans-serif;fill:#53677d}
+      .boardTitle{font:700 23px Arial,sans-serif;fill:#fff}.pinText{font:700 17px Arial,sans-serif;fill:#f8ffff}
+      .small{font:15px Arial,sans-serif;fill:#334b61}.tiny{font:13px Arial,sans-serif;fill:#52687c}
+      .wire{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+      .sensorTitle{font:700 21px Arial,sans-serif;fill:#fff}.cardTitle{font:700 20px Arial,sans-serif;fill:#fff}
+      .pinDot{stroke:#fff;stroke-width:2}.call{font:700 15px Arial,sans-serif;fill:#18344b}
+    </style>
+  </defs>
+  <rect width="1320" height="850" fill="url(#bg)"/>
+  <text x="55" y="60" class="title">SafeStep – Phase 4: Smart Lighting</text>
+  <text x="57" y="92" class="sub">Corrected wiring: BH1750 SCL → A5/SCL, while D11 is reserved for the White LED output</text>
+
+  <!-- Arduino board body -->
+  <g filter="url(#shadow)">
+    <rect x="55" y="145" width="535" height="570" rx="25" fill="url(#board)"/>
+    <rect x="78" y="168" width="488" height="64" rx="12" fill="#ffffff" opacity=".13"/>
+    <text x="105" y="210" class="boardTitle">ARDUINO UNO R3</text>
+    <text x="105" y="255" font-family="Arial" font-size="14" fill="#d3eee8">Pin labels are kept clear of the microcontroller.</text>
+    <!-- Microcontroller kept away from header labels -->
+    <rect x="115" y="340" width="225" height="155" rx="16" fill="#123b52" stroke="#8bb9bd" stroke-width="3"/>
+    <text x="227" y="402" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#fff">ATmega328P</text>
+    <text x="227" y="432" text-anchor="middle" font-family="Arial" font-size="15" fill="#cce5e7">Microcontroller</text>
+    <rect x="390" y="265" width="165" height="385" rx="15" fill="#064b40" stroke="#83c8b6" stroke-width="2"/>
+    <text x="472" y="292" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#d9f5ed">PIN HEADER</text>
+  </g>
+
+  <!-- Wire paths: each connection starts at its labelled Arduino header pin -->
+  <path d="M555 320 H650 V238 H850" class="wire" stroke="#d94141"/>
+  <path d="M555 370 H680 V292 H850" class="wire" stroke="#273747"/>
+  <path d="M555 420 H710 V346 H850" class="wire" stroke="#279b69"/>
+  <path d="M555 470 H740 V400 H850" class="wire" stroke="#e7a52f"/>
+  <!-- D11 goes only to the series resistor and White LED -->
+  <path d="M555 565 H640 V665 H785" class="wire" stroke="#8c5bc3"/>
+  <!-- LED cathode returns to the separate GND header pin -->
+  <path d="M988 665 H1090 V770 H600 V620 H555" class="wire" stroke="#273747"/>
+
+  <!-- Clearly visible Arduino pin labels and pin terminals -->
+  <g>
+    <text x="520" y="326" text-anchor="end" class="pinText">3.3V</text>
+    <circle cx="555" cy="320" r="8" fill="#d94141" class="pinDot"/>
+    <text x="520" y="376" text-anchor="end" class="pinText">GND</text>
+    <circle cx="555" cy="370" r="8" fill="#273747" class="pinDot"/>
+    <text x="520" y="426" text-anchor="end" class="pinText">A4 / SDA</text>
+    <circle cx="555" cy="420" r="8" fill="#279b69" class="pinDot"/>
+    <text x="520" y="476" text-anchor="end" class="pinText">A5 / SCL</text>
+    <circle cx="555" cy="470" r="8" fill="#e7a52f" class="pinDot"/>
+    <text x="520" y="571" text-anchor="end" class="pinText">D11</text>
+    <circle cx="555" cy="565" r="8" fill="#8c5bc3" class="pinDot"/>
+    <text x="520" y="626" text-anchor="end" class="pinText">GND</text>
+    <circle cx="555" cy="620" r="8" fill="#273747" class="pinDot"/>
+  </g>
+
+  <!-- BH1750 sensor card -->
+  <g filter="url(#shadow)">
+    <rect x="780" y="145" width="475" height="340" rx="22" fill="#fff" stroke="#c6d4e2" stroke-width="2"/>
+    <path d="M802 145 H1233 Q1255 145 1255 167 V205 H780 V167 Q780 145 802 145Z" fill="#245d91"/>
+    <text x="820" y="184" class="sensorTitle">BH1750 LIGHT SENSOR</text>
+    <rect x="1000" y="250" width="150" height="125" rx="16" fill="#1d2939"/>
+    <circle cx="1075" cy="312" r="35" fill="#101820" stroke="#9ac3d7" stroke-width="4"/>
+    <circle cx="1075" cy="312" r="14" fill="#34485b"/>
+    <text x="885" y="244" class="small">VCC</text>
+    <text x="885" y="298" class="small">GND</text>
+    <text x="885" y="352" class="small">SDA</text>
+    <text x="885" y="406" class="small">SCL</text>
+    <circle cx="850" cy="238" r="8" fill="#d94141" class="pinDot"/>
+    <circle cx="850" cy="292" r="8" fill="#273747" class="pinDot"/>
+    <circle cx="850" cy="346" r="8" fill="#279b69" class="pinDot"/>
+    <circle cx="850" cy="400" r="8" fill="#e7a52f" class="pinDot"/>
+    <text x="820" y="450" class="tiny">I²C address: 0x23 by default (or 0x5C if ADD is HIGH).</text>
+  </g>
+
+  <!-- Lamp card -->
+  <g filter="url(#shadow)">
+    <rect x="780" y="545" width="475" height="200" rx="22" fill="#fff" stroke="#c6d4e2" stroke-width="2"/>
+    <path d="M802 545 H1233 Q1255 545 1255 567 V603 H780 V567 Q780 545 802 545Z" fill="#9b641b"/>
+    <text x="820" y="583" class="cardTitle">PEDESTRIAN CROSSING LAMP</text>
+    <text x="820" y="638" class="small">D11 output</text>
+    <text x="820" y="690" class="small">White LED</text>
+    <!-- Series resistor -->
+    <rect x="785" y="649" width="95" height="32" rx="6" fill="#ead9ad" stroke="#9c7b45" stroke-width="2"/>
+    <path d="M798 649 V681 M818 649 V681 M838 649 V681 M858 649 V681" stroke="#a94c32" stroke-width="4"/>
+    <path d="M880 665 H930" class="wire" stroke="#8c5bc3"/>
+    <!-- LED symbol -->
+    <path d="M930 665 L980 637 L980 693 Z" fill="#fff4b7" stroke="#c28d22" stroke-width="3"/>
+    <line x1="988" y1="635" x2="988" y2="695" stroke="#5f6f7f" stroke-width="5"/>
+    <path d="M1000 644 l18 -15 M1008 663 l18 -15" stroke="#e5aa28" stroke-width="3" fill="none"/>
+    <text x="900" y="626" class="tiny">Anode (+)</text>
+    <text x="1040" y="690" class="tiny">Cathode (−) → GND</text>
+    <text x="820" y="724" class="tiny">220Ω resistor in series with the LED</text>
+  </g>
+
+  <!-- Wiring key and clarification -->
+  <rect x="55" y="755" width="500" height="62" rx="14" fill="#fff" stroke="#d2dce7"/>
+  <text x="78" y="781" class="call">I²C mapping on Arduino Uno:</text>
+  <text x="78" y="802" class="tiny">SDA = A4  |  SCL = A5  |  D11 is only the lamp control output</text>
+  <text x="780" y="807" class="tiny">BH1750 and OLED may share A4/A5 when their I²C addresses differ.</text>
+</svg>
