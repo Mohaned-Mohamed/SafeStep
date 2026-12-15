@@ -1,0 +1,139 @@
+%BTW 1
+;; BenchTwin project file. Open it in BenchTwin (benchtwin.com): Share / Import, or drag it onto the bench.
+;; Holds the circuit, the code and the 3D models. Units: millimetres and degrees.
+
+@PROJECT name="SafeStep" app="3.81.06" saved="2026-12-15T15:47:51.884Z" bench="1000x800" next=93
+@PART u69 uno x=7 z=54 rot=0 label="Uno 1"
+  +set power="usb"
+@PART u70 bb-half-plus x=0 z=-103 rot=0 label="BB1"
+@PART u72 led x=31 z=-27 rot=0 label="LED 2"
+  +set color="red" behavior="connected"
+@PART u73 led x=50 z=-28 rot=0 label="LED 3"
+  +set color="red" behavior="connected"
+@PART u78 led x=7 z=-26 rot=0 label="LED 5" sku="led-5mm-diffused-yellow"
+  +set color="yellow" behavior="connected"
+@PART u80 led x=-14 z=-26 rot=0 label="LED 1" sku="led-5mm-diffused-green"
+  +set color="green" behavior="connected"
+@PART u81 led x=-36 z=-25 rot=0 label="LED 4" sku="led-5mm-diffused-green"
+  +set color="green" behavior="connected"
+@PART u89 res x=28 z=0 rot=0 label="R6"
+  +set ohms=220
+@PART u90 res x=49 z=-2 rot=0 label="R7"
+  +set ohms=220
+@PART u91 res x=5 z=-3 rot=0 label="R8"
+  +set ohms=220
+@PART u92 res x=-15 z=-3 rot=0 label="R9"
+  +set ohms=220
+@PART u93 res x=-36 z=-1 rot=0 label="R10"
+  +set ohms=220
+@WIRE from="u89|2" to="u72|A" color="#1565c0"
+@WIRE from="u72|K" to="u69|GND" color="#222"
+@WIRE from="u90|2" to="u73|A" color="#1565c0"
+@WIRE from="u73|K" to="u69|GND" color="#222"
+@WIRE from="u91|2" to="u78|A" color="#1565c0"
+@WIRE from="u78|K" to="u69|GND" color="#222"
+@WIRE from="u92|2" to="u80|A" color="#1565c0"
+@WIRE from="u69|D10" to="u93|1" color="#1565c0"
+@WIRE from="u93|2" to="u81|A" color="#1565c0"
+@WIRE from="u81|K" to="u69|GND" color="#222"
+@WIRE from="u69|D12" to="u92|1"
+@WIRE from="u80|K" to="u69|GND"
+@WIRE from="u69|D9" to="u91|1"
+@WIRE from="u90|1" to="u69|D8"
+@WIRE from="u89|1" to="u69|D11"
+@CODE lang=arduino lines=94
+| // ===== Pins =====
+| const int CAR_RED = 8;
+| const int CAR_YELLOW = 9;
+| const int CAR_GREEN = 10;
+| const int PED_RED = 11;
+| const int PED_GREEN = 12;
+| 
+| // ===== Timing (ms) =====
+| const unsigned long YELLOW_TIME = 2000;
+| const unsigned long PED_WALK_TIME = 8000;
+| const unsigned long MIN_GREEN_TIME = 5000;
+| 
+| // ===== States =====
+| enum State { CARS_GREEN, CARS_YELLOW, CARS_RED, PEOPLE_GREEN };
+| State state = CARS_GREEN;
+| 
+| unsigned long stateStart = 0;
+| bool crossingRequested = false;
+| 
+| // دالة يستدعيها الزرار (من كود زميلك)
+| void requestCrossing() {
+|   crossingRequested = true;
+| }
+| 
+| void setState(State newState) {
+|   state = newState;
+|   stateStart = millis();
+| 
+|   // نطفي الكل الأول
+|   digitalWrite(CAR_RED, LOW);
+|   digitalWrite(CAR_YELLOW, LOW);
+|   digitalWrite(CAR_GREEN, LOW);
+|   digitalWrite(PED_RED, LOW);
+|   digitalWrite(PED_GREEN, LOW);
+| 
+|   switch (state) {
+|     case CARS_GREEN:
+|       digitalWrite(CAR_GREEN, HIGH);
+|       digitalWrite(PED_RED, HIGH);
+|       break;
+|     case CARS_YELLOW:
+|       digitalWrite(CAR_YELLOW, HIGH);
+|       digitalWrite(PED_RED, HIGH);
+|       break;
+|     case CARS_RED:
+|       digitalWrite(CAR_RED, HIGH);
+|       digitalWrite(PED_RED, HIGH);
+|       break;
+|     case PEOPLE_GREEN:
+|       digitalWrite(CAR_RED, HIGH);
+|       digitalWrite(PED_GREEN, HIGH);
+|       break;
+|   }
+| }
+| 
+| void setup() {
+|   pinMode(CAR_RED, OUTPUT);
+|   pinMode(CAR_YELLOW, OUTPUT);
+|   pinMode(CAR_GREEN, OUTPUT);
+|   pinMode(PED_RED, OUTPUT);
+|   pinMode(PED_GREEN, OUTPUT);
+|   setState(CARS_GREEN);
+| }
+| 
+| void loop() {
+|   if (millis() > 6000 && state == CARS_GREEN) requestCrossing();
+|   unsigned long elapsed = millis() - stateStart;
+| 
+|   switch (state) {
+|     case CARS_GREEN:
+|       if (crossingRequested && elapsed >= MIN_GREEN_TIME) {
+|         setState(CARS_YELLOW);
+|       }
+|       break;
+| 
+|     case CARS_YELLOW:
+|       if (elapsed >= YELLOW_TIME) {
+|         setState(CARS_RED);
+|       }
+|       break;
+| 
+|     case CARS_RED:
+|       // هنا زميلك يضيف شرط "الطريق خالي" من الـ Ultrasonic
+|       setState(PEOPLE_GREEN);
+|       break;
+| 
+|     case PEOPLE_GREEN:
+|       if (elapsed >= PED_WALK_TIME) {
+|         crossingRequested = false;
+|         setState(CARS_GREEN);
+|       }
+|       break;
+|   }
+| }
+@END parts=12 wires=15 crc32=1F715FE2
