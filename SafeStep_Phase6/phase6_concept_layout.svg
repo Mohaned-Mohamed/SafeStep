@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+<rect width="1200" height="760" fill="#f8fafc"/>
+<style>
+.title{font:bold 28px Arial;fill:#0f172a}.sub{font:16px Arial;fill:#334155}.label{font:bold 17px Arial;fill:#0f172a}.small{font:14px Arial;fill:#334155}.tiny{font:12px Arial;fill:#475569}
+</style>
+<text x="600" y="42" text-anchor="middle" class="title">SafeStep Phase 6 – Conceptual Site Layout</text>
+<text x="600" y="70" text-anchor="middle" class="sub">Planning diagram only – not a dimensioned engineering drawing</text>
+<!-- road -->
+<rect x="60" y="175" width="1080" height="390" rx="8" fill="#475569"/>
+<line x1="60" y1="370" x2="1140" y2="370" stroke="#f8fafc" stroke-width="4" stroke-dasharray="34 24"/>
+<line x1="60" y1="190" x2="1140" y2="190" stroke="#cbd5e1" stroke-width="3"/>
+<line x1="60" y1="550" x2="1140" y2="550" stroke="#cbd5e1" stroke-width="3"/>
+<!-- sidewalks -->
+<rect x="60" y="90" width="1080" height="85" fill="#d6d3d1"/>
+<rect x="60" y="565" width="1080" height="105" fill="#d6d3d1"/>
+<text x="90" y="140" class="label">Sidewalk</text><text x="90" y="625" class="label">Pedestrian waiting area</text>
+<!-- zebra crossing -->
+<g fill="#f8fafc">
+<rect x="490" y="175" width="38" height="390"/><rect x="548" y="175" width="38" height="390"/>
+<rect x="606" y="175" width="38" height="390"/><rect x="664" y="175" width="38" height="390"/>
+<rect x="722" y="175" width="38" height="390"/>
+</g>
+<text x="625" y="155" text-anchor="middle" class="label">ZEBRA CROSSING</text>
+<!-- traffic light pole -->
+<rect x="845" y="98" width="16" height="78" fill="#1e293b"/>
+<rect x="820" y="90" width="65" height="75" rx="8" fill="#111827"/>
+<circle cx="852" cy="108" r="9" fill="#ef4444"/><circle cx="852" cy="128" r="9" fill="#f59e0b"/><circle cx="852" cy="148" r="9" fill="#22c55e"/>
+<text x="900" y="112" class="small">Vehicle signal</text>
+<!-- pedestrian signal -->
+<rect x="390" y="565" width="14" height="86" fill="#1e293b"/>
+<rect x="372" y="570" width="50" height="60" rx="7" fill="#111827"/>
+<circle cx="397" cy="590" r="8" fill="#ef4444"/><circle cx="397" cy="612" r="8" fill="#22c55e"/>
+<text x="300" y="655" class="small">Pedestrian signal</text>
+<!-- button -->
+<circle cx="470" cy="620" r="18" fill="#2563eb" stroke="#fff" stroke-width="4"/>
+<text x="500" y="625" class="small">Push button</text>
+<!-- OLED -->
+<rect x="610" y="590" width="75" height="42" rx="5" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+<rect x="619" y="598" width="57" height="26" fill="#164e63"/>
+<text x="695" y="615" class="small">OLED</text>
+<!-- buzzer -->
+<circle cx="770" cy="615" r="15" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+<text x="795" y="620" class="small">Buzzer</text>
+<!-- sensor on pole -->
+<rect x="735" y="165" width="58" height="22" rx="5" fill="#0f766e"/>
+<circle cx="748" cy="176" r="7" fill="#cbd5e1"/><circle cx="780" cy="176" r="7" fill="#cbd5e1"/>
+<path d="M764 190 L650 330 L880 330 Z" fill="#5eead4" opacity=".18" stroke="#5eead4" stroke-dasharray="8 6"/>
+<text x="795" y="220" class="small">HC-SR04</text><text x="795" y="240" class="tiny">aimed at crossing zone</text>
+<!-- light -->
+<path d="M290 95 V160" stroke="#1e293b" stroke-width="9"/>
+<path d="M290 100 L335 100" stroke="#1e293b" stroke-width="8"/>
+<circle cx="335" cy="105" r="10" fill="#fde047" stroke="#a16207" stroke-width="2"/>
+<path d="M335 120 L450 330 L250 330 Z" fill="#fde68a" opacity=".17" stroke="#fbbf24" stroke-dasharray="7 6"/>
+<text x="145" y="115" class="small">White LED / crossing light</text>
+<!-- BH1750 -->
+<rect x="250" y="145" width="34" height="20" rx="3" fill="#0f766e"/>
+<text x="145" y="165" class="small">BH1750 light sensor</text>
+<!-- legend -->
+<rect x="75" y="690" width="1050" height="45" rx="8" fill="#e2e8f0"/>
+<text x="95" y="718" class="small">Legend: positions are illustrative; final placement must be checked against actual sensor coverage, visibility, wiring, and the team's final Pin Map.</text>
+</svg>
